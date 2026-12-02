@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { IllustrationNotes } from "@/components/Illustrations";
 import { WaitlistForm } from "@/components/WaitlistForm";
 
 export const metadata: Metadata = {
@@ -17,19 +18,25 @@ export default function Inscription() {
           Cabinio
         </Link>
       </header>
-      <main id="contenu" className="mx-auto max-w-xl px-5 pb-24 pt-10 sm:px-8 md:pt-16">
-        <h1 className="font-serif text-4xl leading-tight sm:text-5xl">Rejoindre la liste d’attente</h1>
-        <p className="mt-5 text-lg text-muted">
-          Indiquez votre adresse e-mail professionnelle : nous vous écrirons à l’ouverture de Cabinio.
-        </p>
-        <div className="relative mt-10">
-          <WaitlistForm />
+      <main
+        id="contenu"
+        className="mx-auto grid max-w-6xl gap-14 px-5 pb-24 pt-10 sm:px-8 md:grid-cols-[1fr_1fr] md:items-center md:gap-16 md:pt-16"
+      >
+        <div className="max-w-xl">
+          <h1 className="font-serif text-4xl leading-tight sm:text-5xl">Rejoindre la liste d’attente</h1>
+          <p className="mt-5 text-lg text-muted">
+            Indiquez votre adresse e-mail professionnelle : nous vous écrirons à l’ouverture de Cabinio.
+          </p>
+          <div className="relative mt-10">
+            <WaitlistForm />
+          </div>
+          <p className="mt-10 text-sm text-muted">
+            <Link href="/" className="underline underline-offset-4">
+              Retour à l’accueil
+            </Link>
+          </p>
         </div>
-        <p className="mt-10 text-sm text-muted">
-          <Link href="/" className="underline underline-offset-4">
-            Retour à l’accueil
-          </Link>
-        </p>
+        <IllustrationNotes className="mx-auto w-full max-w-sm md:max-w-md" />
       </main>
     </>
   );

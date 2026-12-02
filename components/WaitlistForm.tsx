@@ -77,8 +77,8 @@ export function WaitlistForm() {
       </div>
 
       <p className="text-sm text-muted">
-        Votre adresse sert uniquement à vous prévenir de l’ouverture de Cabinio. Vous pouvez demander
-        sa suppression à tout moment en répondant à ce message.
+        Votre adresse sert uniquement à vous prévenir de l’ouverture de Cabinio. Aucun message de
+        confirmation n’est envoyé à l’inscription.
       </p>
 
       <div aria-live="polite" className="min-h-6">
