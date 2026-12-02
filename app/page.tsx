@@ -55,7 +55,7 @@ const faq = [
   },
   {
     q: "Comment rejoindre Cabinio ?",
-    a: "L’accès se fait par une liste d’attente. Laissez votre adresse e-mail professionnelle et votre profession : nous vous écrirons à l’ouverture. L’abonnement mensuel est à 49 €.",
+    a: "L’accès se fait par une liste d’attente. Laissez votre adresse e-mail professionnelle et votre profession : nous vous écrirons à l’ouverture. Deux formules sont prévues, toutes taxes comprises : 30 € par mois, ou 5 € par compte rendu.",
   },
 ];
 
@@ -69,7 +69,10 @@ const jsonLd = {
       description,
       applicationCategory: "BusinessApplication",
       inLanguage: "fr",
-      offers: { "@type": "Offer", price: "49", priceCurrency: "EUR" },
+      offers: [
+        { "@type": "Offer", name: "Abonnement mensuel", price: "30", priceCurrency: "EUR" },
+        { "@type": "Offer", name: "Compte rendu à l’unité", price: "5", priceCurrency: "EUR" },
+      ],
     },
     {
       "@type": "FAQPage",
@@ -198,18 +201,19 @@ export default function Home() {
           <div className="grid gap-10 md:grid-cols-[1fr_1fr] md:items-center md:gap-16">
             <div>
               <h2 id="prix" className="font-serif text-3xl leading-tight sm:text-4xl">
-                Un seul abonnement, simple.
+                Deux façons de payer, à vous de choisir.
               </h2>
               <p className="mt-5 max-w-md text-lg text-muted">
-                Un abonnement mensuel, avec l’ensemble des fonctionnalités. L’accès s’ouvre par la liste
-                d’attente.
+                Un abonnement mensuel, ou un paiement à chaque compte rendu. Les prix sont indiqués toutes
+                taxes comprises. L’accès s’ouvre par la liste d’attente.
               </p>
             </div>
             <div className="rounded-lg border border-ink bg-white p-8 sm:p-10">
               <p className="font-serif text-6xl leading-none">
-                49&nbsp;€
-                <span className="ml-2 font-sans text-lg text-muted">par mois</span>
+                30&nbsp;€
+                <span className="ml-2 font-sans text-lg text-muted">par mois, TTC</span>
               </p>
+              <p className="mt-2 text-muted">Abonnement mensuel.</p>
               <ul className="mt-8 space-y-3">
                 {["Comptes rendus de rendez-vous", "Mails de suivi client", "Bibliothèque de courriers types"].map(
                   (item) => (
@@ -231,6 +235,10 @@ export default function Home() {
                   ),
                 )}
               </ul>
+              <p className="mt-8 border-t border-line pt-6">
+                <span className="font-serif text-3xl">5&nbsp;€</span>{" "}
+                <span className="text-muted">TTC par compte rendu, sans abonnement.</span>
+              </p>
               <div className="mt-9">
                 <ButtonLink href="/inscription">Rejoindre la liste d’attente</ButtonLink>
               </div>
