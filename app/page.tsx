@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { HeroVisual } from "@/components/HeroVisual";
@@ -118,7 +119,7 @@ export default function Home() {
 
         {/* Problème */}
         <Reveal as="section" className="border-t border-line bg-white" aria-labelledby="probleme">
-          <div className="mx-auto grid max-w-6xl gap-8 px-5 py-20 sm:px-8 md:grid-cols-[1fr_1.2fr] md:gap-16 md:py-28">
+          <div className="mx-auto grid max-w-6xl gap-8 px-5 pb-12 pt-20 sm:px-8 md:grid-cols-[1fr_1.2fr] md:gap-16 md:pb-16 md:pt-28">
             <h2 id="probleme" className="font-serif text-3xl leading-tight sm:text-4xl">
               Le rendez-vous se termine. La rédaction commence.
             </h2>
@@ -133,6 +134,16 @@ export default function Home() {
                 attention à ce qui demande votre expertise : relire, corriger, décider.
               </p>
             </div>
+          </div>
+          <div className="mx-auto max-w-6xl px-5 pb-20 sm:px-8 md:pb-28">
+            <Image
+              src="/images/dossiers.jpg"
+              alt="Deux mains posées sur des dossiers papier à relire, sur une table de réunion"
+              width={1800}
+              height={960}
+              sizes="(min-width: 1152px) 1104px, calc(100vw - 40px)"
+              className="h-auto w-full rounded-2xl object-cover"
+            />
           </div>
         </Reveal>
 
