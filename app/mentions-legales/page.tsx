@@ -15,7 +15,7 @@ export default function MentionsLegales() {
     <LegalPage title="Mentions légales" updated="2 décembre 2026">
       <h2>Éditeur du site</h2>
       <p>
-        Le site cabinio est édité par <ACompleter>dénomination sociale ou nom de l’éditeur</ACompleter>,{" "}
+        Le site Cabinio est édité par <ACompleter>dénomination sociale ou nom de l’éditeur</ACompleter>,{" "}
         <ACompleter>forme juridique</ACompleter>, dont le siège est situé{" "}
         <ACompleter>adresse postale complète</ACompleter>, immatriculée sous le numéro{" "}
         <ACompleter>SIREN / SIRET</ACompleter>.
