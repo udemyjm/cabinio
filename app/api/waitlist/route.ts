@@ -33,9 +33,11 @@ export async function POST(request: Request) {
   }
 
   const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  // SUPABASE_SECRET_KEY est injectée par l'intégration Supabase de Vercel ;
+  // SUPABASE_SERVICE_ROLE_KEY reste acceptée en secours.
+  const key = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) {
-    console.error("Variables SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY manquantes.");
+    console.error("Variables SUPABASE_URL / SUPABASE_SECRET_KEY manquantes.");
     return NextResponse.json(
       { error: "L’inscription est momentanément indisponible. Veuillez réessayer plus tard." },
       { status: 503 },
