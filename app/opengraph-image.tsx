@@ -14,8 +14,8 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f4f6f7",
-          color: "#13222f",
+          background: "#faf6ef",
+          color: "#2a221d",
           padding: 80,
           fontFamily: "Georgia, serif",
         }}
@@ -24,8 +24,8 @@ export default function OpengraphImage() {
         <div style={{ fontSize: 76, lineHeight: 1.08, display: "flex", maxWidth: 980 }}>
           Votre rendez-vous terminé, votre compte rendu déjà écrit.
         </div>
-        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, color: "#1e5a4a" }}>
-          <div style={{ width: 56, height: 14, background: "#f3e39a", display: "flex" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, color: "#2b6a54" }}>
+          <div style={{ width: 56, height: 14, background: "#f6dd8a", display: "flex" }} />
           Pour avocats et experts-comptables
         </div>
       </div>

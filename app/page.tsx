@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/Button";
 import { HeroVisual } from "@/components/HeroVisual";
+import { IconCompteRendu, IconCourriers, IconMail } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { description, siteName, siteUrl } from "@/lib/site";
 
@@ -24,13 +25,16 @@ const features = [
     title: "Compte rendu de rendez-vous en un clic",
     text: "Vos notes deviennent un compte rendu structuré : objet, points abordés, pièces à fournir, suites à donner.",
     wide: true,
+    Icon: IconCompteRendu,
   },
   {
     title: "Mail de suivi client",
+    Icon: IconMail,
     text: "Un message clair, dans un ton adapté à votre cabinet, qui reprend ce qui a été convenu avec le client.",
   },
   {
     title: "Bibliothèque de courriers types",
+    Icon: IconCourriers,
     text: "Lettre de mission, relance d’honoraires, demande de pièces : des modèles à adapter au dossier, plutôt qu’une page blanche.",
   },
 ];
@@ -139,8 +143,11 @@ export default function Home() {
           </h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-8">
             {steps.map((s, i) => (
-              <li key={s.title} className="border-t-2 border-ink pt-5">
-                <p className="font-serif text-4xl text-sapin" aria-hidden="true">
+              <li key={s.title} className="border-t-2 border-abricot-deep/50 pt-5">
+                <p
+                  className="flex h-12 w-12 items-center justify-center rounded-full bg-abricot font-serif text-2xl text-abricot-deep"
+                  aria-hidden="true"
+                >
                   {i + 1}
                 </p>
                 <h3 className="mt-3 text-xl font-semibold">{s.title}</h3>
@@ -160,10 +167,13 @@ export default function Home() {
               {features.map((f) => (
                 <article
                   key={f.title}
-                  className={`rounded-lg border border-sapin/15 bg-white p-7 sm:p-8 ${
+                  className={`rounded-2xl border border-sapin/15 bg-white p-7 sm:p-8 ${
                     f.wide ? "md:col-span-2" : ""
                   }`}
                 >
+                  <span className="mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-abricot text-abricot-deep">
+                    <f.Icon className="h-7 w-7" />
+                  </span>
                   <h3 className="font-serif text-2xl leading-snug">{f.title}</h3>
                   <p className="mt-3 max-w-2xl text-muted">{f.text}</p>
                 </article>
