@@ -286,7 +286,15 @@ export default function Home() {
           Les documents générés par Cabinio sont des brouillons que le professionnel doit relire et valider
           avant tout usage. Ils ne constituent pas un avis juridique ou comptable.
         </p>
-        <p className="mt-3">© {new Date().getFullYear()} Cabinio</p>
+        <p className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span>© {new Date().getFullYear()} Cabinio</span>
+          <Link href="/mentions-legales" className="underline underline-offset-4">
+            Mentions légales
+          </Link>
+          <Link href="/confidentialite" className="underline underline-offset-4">
+            Politique de confidentialité
+          </Link>
+        </p>
       </footer>
 
       <script

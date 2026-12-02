@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -78,7 +79,11 @@ export function WaitlistForm() {
 
       <p className="text-sm text-muted">
         Votre adresse sert uniquement à vous prévenir de l’ouverture de Cabinio. Aucun message de
-        confirmation n’est envoyé à l’inscription.
+        confirmation n’est envoyé à l’inscription.{" "}
+        <Link href="/confidentialite" className="underline underline-offset-4">
+          Politique de confidentialité
+        </Link>
+        .
       </p>
 
       <div aria-live="polite" className="min-h-6">
