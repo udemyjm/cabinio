@@ -12,10 +12,10 @@ export const metadata: Metadata = {
 
 export default function Confidentialite() {
   return (
-    <LegalPage title="Politique de confidentialité" updated="2 décembre 2026">
+    <LegalPage title="Politique de confidentialité" updated="4 décembre 2026">
       <p>
         Cette page explique quelles données le site Cabinio collecte, pourquoi, et comment exercer vos
-        droits. Elle concerne uniquement la liste d’attente : le service lui-même n’est pas encore ouvert.
+        droits. Elle concerne la liste d’attente et l’espace compte (dossiers et documents).
       </p>
 
       <h2>Responsable du traitement</h2>
@@ -26,25 +26,34 @@ export default function Confidentialite() {
       </p>
 
       <h2>Données collectées</h2>
+      <p>Si vous rejoignez la liste d’attente :</p>
       <ul>
         <li>votre adresse e-mail ;</li>
         <li>votre profession (avocat, expert-comptable ou autre) ;</li>
         <li>la date de votre inscription.</li>
       </ul>
+      <p>Si vous créez un compte :</p>
+      <ul>
+        <li>votre adresse e-mail et votre mot de passe, gérés par le service d’authentification de Supabase ;</li>
+        <li>les dossiers, notes et documents que vous enregistrez vous-même dans votre espace.</li>
+      </ul>
       <p>
         Aucune autre donnée n’est demandée. Le site n’utilise ni cookies de suivi, ni outil de mesure
-        d’audience, ni publicité.
+        d’audience, ni publicité. Seuls les cookies nécessaires à votre connexion sont déposés lorsque vous
+        vous connectez.
       </p>
 
       <h2>Pourquoi ces données</h2>
       <p>
-        Uniquement pour vous prévenir de l’ouverture de Cabinio et, le cas échéant, vous présenter le
-        service. Elles ne sont ni vendues, ni cédées à des fins commerciales.
+        Pour vous prévenir de l’ouverture de Cabinio (liste d’attente), et pour vous permettre de vous
+        connecter et de retrouver vos dossiers et documents (compte). Elles ne sont ni vendues, ni cédées à
+        des fins commerciales.
       </p>
 
       <h2>Base légale</h2>
       <p>
-        Votre demande d’inscription à la liste d’attente, que vous faites en validant le formulaire.
+        Votre demande d’inscription à la liste d’attente, et, pour le compte, la fourniture du service que
+        vous demandez en le créant.
       </p>
 
       <h2>Destinataires et hébergement</h2>
@@ -57,9 +66,14 @@ export default function Confidentialite() {
 
       <h2>Durée de conservation</h2>
       <p>
-        Votre adresse est conservée jusqu’à l’ouverture du service, puis au plus{" "}
+        Liste d’attente : votre adresse est conservée jusqu’à l’ouverture du service, puis au plus{" "}
         <ACompleter>durée à confirmer, par exemple 3 ans</ACompleter> après notre dernier échange, sauf
         demande de suppression de votre part.
+      </p>
+      <p>
+        Compte : vos dossiers et documents sont conservés jusqu’à ce que vous les supprimiez. C’est vous qui
+        décidez : vous pouvez supprimer un document, un dossier entier ou votre compte depuis votre espace, et
+        la suppression est définitive.
       </p>
 
       <h2>Vos droits</h2>
@@ -72,9 +86,15 @@ export default function Confidentialite() {
 
       <h2>Notes de rendez-vous et données de vos clients</h2>
       <p>
-        Le service n’étant pas ouvert, Cabinio ne collecte aujourd’hui aucune note de rendez-vous ni donnée
-        de vos clients. Les conditions de traitement de ces informations (hébergement, sous-traitants,
-        durée de conservation) seront détaillées avant l’ouverture. Le site ne revendique à ce jour aucune
+        Les notes que vous enregistrez sont stockées dans la base de données Supabase et rattachées à votre
+        compte : des règles d’accès font que chaque utilisateur ne voit que ses propres données. L’éditeur
+        dispose toutefois d’un accès technique d’administration à la base. À ce jour, la génération
+        automatique de documents n’est pas disponible et vos notes ne sont envoyées à aucun service
+        d’intelligence artificielle ; cette page sera mise à jour avant tout changement.
+      </p>
+      <p>
+        N’enregistrez que des informations que vous êtes autorisé à confier à un outil tiers : vous restez
+        responsable de vos obligations de secret professionnel. Le site ne revendique à ce jour aucune
         certification ni aucune conformité particulière au secret professionnel.
       </p>
     </LegalPage>
