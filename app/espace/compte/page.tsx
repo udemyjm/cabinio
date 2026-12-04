@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { createClient } from "@/lib/supabase/server";
 import { btnDanger, btnGhost } from "@/lib/ui";
@@ -18,6 +19,12 @@ export default async function Compte() {
       <h1 className="font-serif text-4xl leading-tight">Mon compte</h1>
       <p className="mt-3 text-muted">
         Connecté avec <strong className="font-medium text-ink">{user?.email}</strong>
+      </p>
+
+      <p className="mt-6">
+        <Link href="/espace/mot-de-passe" className="underline underline-offset-4">
+          Changer mon mot de passe
+        </Link>
       </p>
 
       <form action={signOut} className="mt-8">

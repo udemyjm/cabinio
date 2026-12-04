@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useActionState, useState } from "react";
 import { signIn, signUp, type AuthState } from "@/app/connexion/actions";
 import { btnPrimary, field } from "@/lib/ui";
+import { FormMessage } from "./FormMessage";
 
 function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
   const [state, action, pending] = useActionState<AuthState, FormData>(
@@ -57,18 +58,15 @@ function AuthForm({ mode }: { mode: "connexion" | "inscription" }) {
         </label>
       )}
 
-      <div aria-live="polite" className="min-h-6">
-        {state.error && (
-          <p role="alert" className="rounded-md border border-[#b4442f]/40 bg-[#fbeeea] px-4 py-3 text-[#8a2f1d]">
-            {state.error}
-          </p>
-        )}
-        {state.info && (
-          <p role="status" className="rounded-md border border-sapin/30 bg-sapin-soft px-4 py-3 text-sapin-deep">
-            {state.info}
-          </p>
-        )}
-      </div>
+      {!creation && (
+        <p className="text-sm">
+          <Link href="/mot-de-passe-oublie" className="underline underline-offset-4">
+            Mot de passe oublié ?
+          </Link>
+        </p>
+      )}
+
+      <FormMessage state={state} />
 
       <button type="submit" disabled={pending} className={`${btnPrimary} w-full sm:w-auto`}>
         {pending ? "Patientez…" : creation ? "Créer mon compte" : "Se connecter"}

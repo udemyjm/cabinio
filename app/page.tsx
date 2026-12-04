@@ -5,6 +5,7 @@ import { HeroVisual } from "@/components/HeroVisual";
 import { IconCompteRendu, IconCourriers, IconMail } from "@/components/Icons";
 import { Reveal } from "@/components/Reveal";
 import { description, siteName, siteUrl } from "@/lib/site";
+import { btnPrimary } from "@/lib/ui";
 
 const steps = [
   {
@@ -92,12 +93,19 @@ export default function Home() {
         <Link href="/" className="font-serif text-2xl tracking-tight" aria-label="Cabinio, accueil">
           Cabinio
         </Link>
-        <Link
-          href="/inscription"
-          className="rounded-md px-3 py-2 text-sm font-medium text-sapin-deep underline decoration-sapin/40 underline-offset-4 hover:decoration-sapin"
-        >
-          Liste d’attente
-        </Link>
+        <nav aria-label="Accès" className="flex items-center gap-1 sm:gap-3">
+          <Link
+            href="/inscription"
+            className="rounded-md px-3 py-2 text-sm font-medium text-sapin-deep underline decoration-sapin/40 underline-offset-4 hover:decoration-sapin"
+          >
+            Liste d’attente
+          </Link>
+          {process.env.APP_ENABLED === "true" && (
+            <Link href="/connexion" className={btnPrimary}>
+              Connexion
+            </Link>
+          )}
+        </nav>
       </header>
 
       <main id="contenu">

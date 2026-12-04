@@ -31,12 +31,12 @@ export async function middleware(request: NextRequest) {
   if (pathname.startsWith("/espace") && !user) {
     return NextResponse.redirect(new URL("/connexion", request.url));
   }
-  if (pathname === "/connexion" && user) {
+  if ((pathname === "/connexion" || pathname === "/mot-de-passe-oublie") && user) {
     return NextResponse.redirect(new URL("/espace", request.url));
   }
   return response;
 }
 
 export const config = {
-  matcher: ["/espace/:path*", "/connexion"],
+  matcher: ["/espace/:path*", "/connexion", "/mot-de-passe-oublie", "/auth/:path*"],
 };
