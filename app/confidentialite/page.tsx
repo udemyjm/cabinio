@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ACompleter, LegalPage } from "@/components/LegalPage";
+import { aiEnabled } from "@/lib/ai/config";
 import { contactEmail } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function Confidentialite() {
+  const ai = aiEnabled();
   return (
     <LegalPage title="Politique de confidentialité" updated="4 décembre 2026">
       <p>
@@ -59,7 +61,7 @@ export default function Confidentialite() {
       <h2>Destinataires et hébergement</h2>
       <p>
         Les données sont accessibles à l’éditeur et à ses prestataires techniques : Vercel Inc.
-        (hébergement du site) et Supabase, Inc. (base de données). Ces prestataires peuvent traiter des
+        (hébergement du site), Supabase, Inc. (base de données){ai && " et Groq, Inc. (génération des brouillons)"}. Ces prestataires peuvent traiter des
         données en dehors de l’Union européenne ; les garanties applicables sont précisées avant l’ouverture
         du service. <ACompleter>région de la base Supabase et garanties de transfert</ACompleter>
       </p>
@@ -88,10 +90,27 @@ export default function Confidentialite() {
       <p>
         Les notes que vous enregistrez sont stockées dans la base de données Supabase et rattachées à votre
         compte : des règles d’accès font que chaque utilisateur ne voit que ses propres données. L’éditeur
-        dispose toutefois d’un accès technique d’administration à la base. À ce jour, la génération
-        automatique de documents n’est pas disponible et vos notes ne sont envoyées à aucun service
-        d’intelligence artificielle ; cette page sera mise à jour avant tout changement.
+        dispose toutefois d’un accès technique d’administration à la base.
+        {!ai &&
+          " À ce jour, la génération automatique de documents n’est pas disponible et vos notes ne sont envoyées à aucun service d’intelligence artificielle ; cette page sera mise à jour avant tout changement."}
       </p>
+      {ai && (
+        <>
+          <h2>Génération par intelligence artificielle</h2>
+          <p>
+            Uniquement lorsque vous cliquez sur « Générer le brouillon », le nom du dossier, le titre du
+            document, son type et vos notes sont transmis à Groq, Inc., qui exécute un modèle de langage et
+            renvoie le brouillon. Groq indique ne pas utiliser ces contenus pour entraîner des modèles et ne
+            pas les conserver par défaut ; des journaux peuvent toutefois être conservés jusqu’à 30 jours pour
+            la fiabilité du service ou la lutte contre les abus. Les données conservées par Groq sont
+            hébergées aux États-Unis.
+          </p>
+          <p>
+            Cabinio enregistre seulement la date de chaque génération, rattachée à votre compte, pour
+            appliquer une limite quotidienne.
+          </p>
+        </>
+      )}
       <p>
         N’enregistrez que des informations que vous êtes autorisé à confier à un outil tiers : vous restez
         responsable de vos obligations de secret professionnel. Le site ne revendique à ce jour aucune

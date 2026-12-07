@@ -2,10 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ConfirmButton } from "@/components/ConfirmButton";
 import { DocumentForm } from "@/components/DocumentForm";
+import { aiEnabled } from "@/lib/ai/config";
 import { formatDate } from "@/lib/app";
 import { createClient } from "@/lib/supabase/server";
 import { btnDanger } from "@/lib/ui";
 import { deleteDocument, updateDocument } from "../../actions";
+import { generateDraft } from "../../ai-actions";
+
+// La génération peut prendre quelques dizaines de secondes.
+export const maxDuration = 60;
 
 export default async function DocumentPage({
   params,
@@ -57,7 +62,11 @@ export default async function DocumentPage({
         </p>
       )}
 
-      <DocumentForm action={updateDocument.bind(null, id)} doc={doc} />
+      <DocumentForm
+        action={updateDocument.bind(null, id)}
+        doc={doc}
+        generate={aiEnabled() ? generateDraft.bind(null, id) : undefined}
+      />
 
       <form action={deleteDocument.bind(null, id, doc.dossier_id)} className="mt-12 border-t border-line pt-8">
         <p className="mb-3 max-w-xl text-sm text-muted">
